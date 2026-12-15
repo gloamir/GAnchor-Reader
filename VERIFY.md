@@ -2,7 +2,7 @@
 
 [返回下载说明](README.md)
 
-**正式发布公钥和指纹尚未公布。** 首次发布后，请先通过独立于下载页的官方渠道确认版本号、发布公钥和 SHA-256 指纹。缺少任何一项时请暂停安装。旧版的有效签名也可能通过验证，因此请先确认你要安装的版本。
+**正式发布公钥和指纹尚未公布。** 首次发布后，请先通过独立于下载页的官方渠道确认下载版本、发布公钥、公钥指纹和清单摘要。缺少任何一项时请暂停安装。旧版的有效签名也可能通过验证，因此请先确认你要安装的版本。
 
 ## 1. 核对发布公钥
 
@@ -16,7 +16,7 @@ ssh-keygen -lf reader.pub -E sha256
 
 ## 2. 验证清单签名和安装包
 
-选择下面与你系统对应的一段命令，将 `X.Y.Z-buildN` 换成你独立确认的版本和构建号。命令只校验文件，不会启动安装程序。
+选择下面与你系统对应的一段命令。将 `X.Y.Z-buildN` 换成公告中的下载版本，将 `EXPECTED_SHA256` 换成公告中 `SHA256SUMS` 的 64 位十六进制摘要。这个摘要与公钥指纹、单个安装包的摘要各不相同。命令只校验文件，不会启动安装程序。
 
 若还下载了第三方源码 ZIP，请单独再运行一次相同的命令，将文件名中的 `-windows-x64-setup.exe` 或 `-linux-x64.AppImage` 改为 `-third-party-sources.zip`。保留完整的版本号和构建号。校验通过后再解压。
 
@@ -28,11 +28,29 @@ ssh-keygen -lf reader.pub -E sha256
 & {
   $ErrorActionPreference = 'Stop'
   $version = 'X.Y.Z-buildN'
+  $expected = 'EXPECTED_SHA256'
   $file = "GAnchor-Reader-$version-windows-x64-setup.exe"
-  cmd.exe /d /c "ssh-keygen -Y verify -f allowed_signers -I ganchor-reader -n ganchor-reader-release -s SHA256SUMS.sig < SHA256SUMS"
-  if ($LASTEXITCODE -ne 0) { throw '签名验证失败' }
+  # 按原始字节传入清单，避免 PowerShell 改写换行。
+  $bytes = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath SHA256SUMS).Path)
+  $stream = [IO.MemoryStream]::new($bytes)
+  try {
+    if ((Get-FileHash -InputStream $stream -Algorithm SHA256).Hash -ne $expected) { throw '清单摘要与公告不符' }
+  } finally { $stream.Dispose() }
+  $proc = New-Object System.Diagnostics.Process
+  $proc.StartInfo.FileName = @(Get-Command ssh-keygen -CommandType Application)[0].Source
+  $proc.StartInfo.WorkingDirectory = (Get-Location).Path
+  $proc.StartInfo.Arguments = '-Y verify -f allowed_signers -I ganchor-reader -n ganchor-reader-release -s SHA256SUMS.sig'
+  $proc.StartInfo.UseShellExecute = $false
+  $proc.StartInfo.RedirectStandardInput = $true
+  try {
+    [void]$proc.Start()
+    $proc.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
+    $proc.StandardInput.BaseStream.Close()
+    $proc.WaitForExit()
+    if ($proc.ExitCode -ne 0) { throw '签名验证失败' }
+  } finally { $proc.Dispose() }
   $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
-  $lines = Get-Content -LiteralPath SHA256SUMS -Encoding ascii
+  $lines = [Text.Encoding]::ASCII.GetString($bytes) -split "`n"
   if ($lines -cnotcontains "$hash  $file") { throw '文件名、版本或摘要不符' }
   "验证通过 $file"
 }
@@ -46,7 +64,13 @@ ssh-keygen -lf reader.pub -E sha256
 (
   set -e
   version='X.Y.Z-buildN'
+  expected='EXPECTED_SHA256'
   file="GAnchor-Reader-$version-linux-x64.AppImage"
+  actual=$(sha256sum -- SHA256SUMS)
+  test "${actual%% *}" = "$expected" || {
+    echo '清单摘要与公告不符' >&2
+    exit 1
+  }
   ssh-keygen -Y verify -f allowed_signers -I ganchor-reader \
     -n ganchor-reader-release -s SHA256SUMS.sig < SHA256SUMS
   line=$(sha256sum -- "$file")

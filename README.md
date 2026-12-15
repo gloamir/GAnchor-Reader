@@ -2,7 +2,7 @@
 
 GAnchor Reader 是一款适用于 Windows 和 Linux 的桌面阅读器。你可以用永久链接或快照 ID 打开帖子，核验签名和附件，把需要离线阅读的内容保存到本机。
 
-**首个公开版本正在准备中，目前没有正式安装包。** 发布公钥、指纹和当前版本的独立核对渠道也将在首次发布时公布。
+**首个公开版本正在准备中，目前没有正式安装包。** 发布公钥、指纹、当前版本和清单摘要的独立核对渠道也将在首次发布时公布。
 
 [查看版本发布页](https://github.com/gloamir/GAnchor-Reader/releases) · [验证安装包](VERIFY.md) · [第三方组件](THIRD_PARTY.md)
 
@@ -12,10 +12,12 @@ GAnchor Reader 是一款适用于 Windows 和 Linux 的桌面阅读器。你可�
 
 | 系统 | 选择文件名以此结尾的附件 | 运行方式 |
 | --- | --- | --- |
-| Windows x64 | `-windows-x64-setup.exe` | 安装到当前用户，在开始菜单打开 `GAnchor reader`。 |
+| Windows 11 x64 | `-windows-x64-setup.exe` | 需要 Visual C++ v14 x64 运行库。安装到当前用户，在开始菜单打开 `GAnchor reader`。 |
 | Linux x86_64 | `-linux-x64.AppImage` | 系统需有 GTK 3、libmpv 和 libepoxy。添加执行权限后打开。 |
 
 普通安装只需上表中的一份安装包和两个校验文件。需要重建第三方组件时，可在同一版 Assets 中另行下载以 `-third-party-sources.zip` 结尾的附件。GitHub 自动生成的 **Source code** 归档只包含本分发仓库的文件。
+
+**Windows 启动时提示缺少 DLL**　如果提示缺少 `MSVCP140.dll`、`VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请从[微软官方下载页](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)选择最新受支持的 **Visual C++ v14 X64**，安装或修复后重新打开阅读器。运行库由微软单独提供，安装时可能需要管理员协助。请勿从第三方网站下载单个 DLL。
 
 ## 离线阅读
 
