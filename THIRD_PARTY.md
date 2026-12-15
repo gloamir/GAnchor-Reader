@@ -15,7 +15,7 @@ Windows 路径从安装目录算起。Linux 路径从 AppImage 内的应用根�
 | 两平台 | Material Icons 字体 | `lib/MaterialIcons-NOTICE.txt` |
 | Linux | AppImage 运行时及其依赖 | `AppImage-LICENSE`、`AppImage-NOTICES.txt` |
 | Windows | libmpv、FFmpeg 及静态依赖 | `licenses/NOTICE.txt`、`licenses/mpv-LICENSE.LGPL`、`licenses/LGPL-3.0.txt`、`licenses/GPL-3.0.txt`、`licenses/FFmpeg-configure.txt`、`licenses/mpv-build.json` |
-| Windows | ANGLE 图形库 | `licenses/ANGLE.txt`、`licenses/ANGLE-NOTICES.txt` |
+| Windows | ANGLE 图形库 | `licenses/ANGLE.txt`、`licenses/ANGLE-NOTICES.txt` 和 [ANGLE 补充声明](ANGLE-SUPPLEMENT.txt) |
 
 ## 组件来源
 
