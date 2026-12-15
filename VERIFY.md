@@ -18,6 +18,8 @@ ssh-keygen -lf reader.pub -E sha256
 
 选择下面与你系统对应的一段命令，将 `X.Y.Z-buildN` 换成你独立确认的版本和构建号。命令只校验文件，不会启动安装程序。
 
+若还下载了第三方源码 ZIP，请单独再运行一次相同的命令，将文件名中的 `-windows-x64-setup.exe` 或 `-linux-x64.AppImage` 改为 `-third-party-sources.zip`。保留完整的版本号和构建号。校验通过后再解压。
+
 **请等到最后一行出现「验证通过」再继续。** 仅出现 `Good signature` 表示清单签名通过，安装包仍需与清单中的文件名和 SHA-256 一致。
 
 ### Windows PowerShell

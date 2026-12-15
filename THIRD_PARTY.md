@@ -23,4 +23,6 @@ Windows 路径从安装目录算起。Linux 路径从 AppImage 内的应用根�
 - Windows 动态加载由 GAnchor 从 [mpv 0.42.0 源码](https://github.com/mpv-player/mpv/tree/v0.42.0)构建的精简播放库，其中包含 [FFmpeg](https://github.com/FFmpeg/FFmpeg/tree/baa68e68b34e2de912eb7e94342cebd2545f05ed)。播放库采用 LGPLv3，可在关闭阅读器并备份原文件后，将安装目录中的 `libmpv-2.dll` 替换为兼容的 Windows x64 版本。图形组件使用 [ANGLE](https://github.com/google/angle/tree/2693b03eba82a424a19febaacaab4115a45b7682)。
 - 两个平台都使用 [Flutter](https://flutter.dev/) 和 [Node.js](https://nodejs.org/)。阅读器使用的 [Material Icons](https://developers.google.com/fonts/docs/material_icons) 字体经过裁剪，只保留应用用到的图标。
 
-这些链接用于识别上游项目。查找与某个安装包匹配的源码、补丁及构建材料时，请以该版发布说明为准。
+## 获取构建材料
+
+发布后，在同一版 Assets 中选择 `GAnchor-Reader-X.Y.Z-buildN-third-party-sources.zip`，按[验签说明](VERIFY.md)核对文件后解压。阅读根目录的 `README.md` 了解播放库重建、DLL 替换及 Linux 运行时重新链接步骤。各版本的具体材料和适用范围见该版发布说明。
