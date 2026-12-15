@@ -1,0 +1,26 @@
+# 第三方组件与许可
+
+[返回 GAnchor Reader](README.md)
+
+以下列出首版候选包中主要的第三方组件及声明位置。具体版本、适用许可、对应源码和构建材料的获取方式将随各版[发布说明](https://github.com/gloamir/GAnchor-Reader/releases)提供。目前没有公开发布的二进制文件。
+
+## 在哪里查找声明
+
+Windows 路径从安装目录算起。Linux 路径从 AppImage 内的应用根目录算起。
+
+| 平台 | 组件 | 包内文件 |
+| --- | --- | --- |
+| 两平台 | Node.js 及其随附组件 | `lib/NODE-LICENSE` |
+| 两平台 | Flutter、Dart、ICU 和插件 | `data/flutter_assets/NOTICES.Z`（压缩文本） |
+| 两平台 | Material Icons 字体 | `lib/MaterialIcons-NOTICE.txt` |
+| Linux | AppImage 运行时及其依赖 | `AppImage-LICENSE`、`AppImage-NOTICES.txt` |
+| Windows | libmpv、FFmpeg | `licenses/NOTICE.txt`、`licenses/mpv-LICENSE.LGPL`、`licenses/LGPL-3.0.txt`、`licenses/GPL-3.0.txt`、`licenses/FFmpeg-configure.txt` |
+| Windows | ANGLE 图形库 | `licenses/ANGLE.txt`、`licenses/ANGLE-NOTICES.txt` |
+
+## 组件来源
+
+- Linux 使用 [AppImage 运行时](https://github.com/AppImage/type2-runtime/tree/fedfad51acc2860b2916a1eef32ba4a500ff31ef)，并调用系统安装的 GTK、libmpv 和 libepoxy。
+- Windows 动态加载 [mpv 0.42.0 的 LGPL 构建](https://github.com/mpv-player/mpv/releases/tag/v0.42.0)，其中包含 [FFmpeg](https://github.com/FFmpeg/FFmpeg/tree/baa68e68b34e2de912eb7e94342cebd2545f05ed)。图形组件使用 [ANGLE](https://github.com/google/angle/tree/2693b03eba82a424a19febaacaab4115a45b7682)。
+- 两个平台都使用 [Flutter](https://flutter.dev/) 和 [Node.js](https://nodejs.org/)。阅读器使用的 [Material Icons](https://developers.google.com/fonts/docs/material_icons) 字体经过裁剪，只保留应用用到的图标。
+
+这些链接用于识别上游项目。查找与某个安装包匹配的源码、补丁及构建材料时，请以该版发布说明为准。
