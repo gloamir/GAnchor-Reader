@@ -17,6 +17,8 @@ GAnchor Reader 是一款适用于 Windows 和 Linux 的桌面阅读器。你可�
 
 普通安装只需上表中的一份安装包和两个校验文件。需要重建第三方组件时，可在同一版 Assets 中另行下载以 `-third-party-sources.zip` 结尾的附件。GitHub 自动生成的 **Source code** 归档只包含本分发仓库的文件。
 
+**Windows 安装**　如果安装向导提示缺少运行库或版本过旧，可以选择从微软下载约 18 MiB 的运行库。确认系统授权窗口中的发布者为 Microsoft Corporation 后再继续。运行库供整台电脑使用。若不方便联网或没有管理员权限，请先联系管理员安装运行库。
+
 **Windows 启动时提示缺少 DLL**　如果提示缺少 `MSVCP140.dll`、`VCRUNTIME140.dll` 或 `VCRUNTIME140_1.dll`，请从[微软官方下载页](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)选择最新受支持的 **Visual C++ v14 X64**，安装或修复后重新打开阅读器。运行库由微软单独提供，安装时可能需要管理员协助。请勿从第三方网站下载单个 DLL。
 
 ## 离线阅读
