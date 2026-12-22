@@ -2,7 +2,7 @@
 
 GAnchor Reader 是一款适用于 Windows 和 Linux 的桌面阅读器。你可以用永久链接或快照 ID 打开帖子，核验签名和附件，把需要离线阅读的内容保存到本机。
 
-请在任一将刻永久站分站展开「桌面阅读器下载与验签」，核对下载版本、发布公钥、公钥指纹和清单摘要。
+请在任一将刻永久站分站展开「桌面阅读器」，核对下载版本、发布公钥、公钥指纹和清单摘要。
 
 [查看版本发布页](https://github.com/gloamir/GAnchor-Reader/releases) · [验证安装包](VERIFY.md) · [第三方组件](THIRD_PARTY.md)
 
